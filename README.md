@@ -11,8 +11,8 @@ Software Developer · ADS Student at FIAP
 ### Battle
 
 <div align="center">
-  <!-- swellow: 1 0 -->
-  <img src="./assets/menu-wave.png" width="364" alt="Selected move: Thunder Wave" />
+  <!-- swellow: 1 1 -->
+  <img src="./assets/wave.gif" width="364" alt="Swellow uses Thunder Wave" />
 
   <table>
     <tr align="center">
