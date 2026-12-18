@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swellow × Rayquaza</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#111523;color:#cbd1df;font:14px system-ui}
+main{width:min(96vw,728px,112vh);container-type:inline-size}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0;font-size:clamp(11px,2cqw,15px)}
+a{color:inherit}section{box-shadow:0 16px 60px #0006;border-radius:5px;overflow:hidden}
+canvas{display:block;width:100%;image-rendering:pixelated}
+article{display:grid;grid-template-columns:68% 32%;height:22cqw;background:#24212e;color:#313139;font:bold 4.4cqw 'Courier New',monospace;text-shadow: .2cqw .24cqw #afa9af}
+nav,aside{background:#e6e3de;border:1.35cqw ridge #57516c;box-shadow:inset 0 0 0 .45cqw #958fa1;border-radius:1.3cqw;padding:1.4cqw .7cqw}
+nav{display:grid;grid-template-columns:1fr 1fr;position:relative}
+button{position:relative;font:inherit;text-shadow:inherit;color:inherit;background:none;border:none;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
+span{display:block;white-space:nowrap;transform-origin:left;transform:scaleX(.68)}
+button span{position:absolute;left:4cqw;top:50%;transform:translateY(-50%) scaleX(.67)}
+button[aria-pressed=true]:before{content:"";position:absolute;left:1cqw;top:50%;transform:translateY(-50%);border-block:2cqw solid transparent;border-left:2.1cqw solid #393744}
+aside{display:grid;align-content:space-around;padding-left:1.6cqw;overflow:hidden}
+aside span{white-space:pre;transform:scaleX(.74)}
+output{display:none;position:absolute;inset:.6cqw;background:#294860;color:white;text-shadow:.2cqw .25cqw #182433;padding:2cqw;font-size:3.6cqw;align-items:center}
+</style>
+<main>
+<header><b>SWELLOW vs. RAYQUAZA</b><a href="https://github.com/redagnolo">Voltar ao perfil</a></header>
+<section>
+<canvas width="728" height="384" aria-label="Swellow, nível 53, enfrenta Rayquaza, nível 70"></canvas>
+<article><nav aria-label="Golpes"><output aria-live="polite"></output></nav><aside><span></span><span></span></aside></article>
+</section>
+<footer>Setas + Enter ou toque no golpe<small>Imagem de referência · wikiHow</small></footer>
+</main>
+<script>
+const $=q=>document.querySelector(q), ctx=$('canvas').getContext('2d'), scene=new Image()
+const moves=[['AGILITY',30,30,'PSYCHIC'],['THUNDER WAVE',19,20,'ELECTR'],['FOCUS ENERGY',30,30,'NORMAL'],['FLY',15,15,'FLYING']]
+let current=1,busy=false
+const buttons=moves.map(([name],i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span>'+name+'</span>'
+  b.onfocus=()=>select(i)
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')select(i)}
+  b.onclick=()=>attack(i)
+  $('nav').append(b)
+  return b
+})
+function select(i){
+  if(busy)return
+  current=i
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  const [,pp,max,type]=moves[i]
+  $('aside span').textContent='PP   '+pp+'/'+max
+  $('aside span:last-child').textContent='TYPE/'+type
+}
+function draw(){
+  ctx.drawImage(scene,0,0,728,384,0,0,728,384)
+}
+scene.onload=draw
+scene.src='battle.png'
+select(1)
+document.onkeydown=e=>{
+  if(busy||e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='A')return
+  if(e.key.startsWith('Arrow'))buttons[current^(/Left|Right/.test(e.key)?1:2)].focus()
+  else if(e.key==='Enter'||e.key===' '){if(!e.repeat)attack(current)}
+  else return
+  e.preventDefault()
+}
+function line(points,color,width){
+  ctx.beginPath()
+  points.forEach(([x,y])=>ctx.lineTo(x,y))
+  ctx.strokeStyle=color
+  ctx.lineWidth=width
+  ctx.stroke()
+}
+function attack(i){
+  if(busy||!scene.naturalWidth)return
+  select(i)
+  busy=true
+  const msg=$('output')
+  msg.style.display='flex'
+  msg.textContent='SWELLOW used '+moves[i][0]+'!'
+  $('aside span').textContent='PP   '+(moves[i][1]-1)+'/'+moves[i][2]
+  const start=performance.now()
+  function animate(now){
+    const t=(now-start)/1000
+    draw()
+    if(t>=2.3){busy=false;msg.style.display='none';select(i);return}
+    const p=Math.min(1,t/1.6),wave=Math.sin(Math.PI*p)
+    ctx.save()
+    if(i===1){
+      ctx.fillStyle='rgba(16,12,50,'+wave*.42+')'
+      ctx.fillRect(0,0,728,384)
+      for(let k=0;k<5;k++){
+        const path=[]
+        for(let j=0;j<=20*p*1.7&&j<=20;j++){
+          const d=j/20
+          path.push([300+235*d,268-152*d+Math.sin(j*17+k*8+Math.floor(t*18))*35+15*(k-2)])
+        }
+        line(path,'#e99228',9*wave+.1);line(path,'#fffba0',4*wave+.1)
+      }
+      if(t>.85)for(let k=0;k<16;k++){
+        const a=k*Math.PI/8+t,r=90+25*Math.sin(t*23)
+        line([[530+r*Math.cos(a),115+r*Math.sin(a)],[530+(r+28)*Math.cos(a),115+(r+28)*Math.sin(a)]],'#fff889',7*wave+.1)
+      }
+    }else if(i===2){
+      for(let k=0;k<44;k++){
+        const a=k*2.4,r=(1-(p*2+k/44)%1)*185
+        const x=220+r*Math.cos(a),y=307+r*Math.sin(a)
+        line([[x,y],[x+20*Math.cos(a),y+20*Math.sin(a)]],k%2?'#fff5a2':'#ff6648',wave*8+.1)
+      }
+    }else if(i===0){
+      for(let k=0;k<28;k++){
+        const x=440-((t*620+k*47)%550),y=216+k*6
+        line([[x,y],[x+80,y]],'#fff',wave*4+.1)
+      }
+      ctx.globalAlpha=wave*.28
+      for(let k=1;k<=3;k++)ctx.drawImage(scene,126,222,190,162,126+k*55*Math.sin(t*17),222,190,162)
+    }else{
+      ctx.translate(535,109)
+      ctx.rotate(-.48)
+      for(let k=-2;k<=2;k++){
+        let x=-810+1200*p+k*19
+        line([[x,k*18],[x+250,k*18]],'#a0ecff',15*wave+.1)
+        line([[x,k*18],[x+240,k*18]],'white',7*wave+.1)
+      }
+    }
+    ctx.restore()
+    if(i===3&&t>1.1){ctx.fillStyle='#46464a';ctx.fillRect(157,111,12,9)}
+    if(t>1.6)msg.textContent=['Speed rose sharply!','RAYQUAZA is paralyzed!','SWELLOW is getting pumped!','A direct hit!'][i]
+    requestAnimationFrame(animate)
+  }
+  requestAnimationFrame(animate)
+}
+</script></html>
