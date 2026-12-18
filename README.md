@@ -8,7 +8,9 @@ Software Developer · ADS Student at FIAP
 - Exploring **React, Next.js, TypeScript & PostgreSQL**
 - Interested in **Object-Oriented Programming, System Design & Database Architecture**
 
-### Battle
+<a name="battle"></a>
+
+Play some Pokemon while you're here!
 
 <div align="center">
   <img src="https://redagnolo-battle.redagnolo.workers.dev/game" width="364" alt="Swellow vs. Rayquaza" />
@@ -23,10 +25,6 @@ Software Developer · ADS Student at FIAP
       <td><a href="https://redagnolo-battle.redagnolo.workers.dev/input/START" title="START">Start</a></td><td><a href="https://redagnolo-battle.redagnolo.workers.dev/input/SELECT" title="SELECT">Select</a></td>
     </tr>
   </table>
-
-  <sub>Arrows to choose · A to attack · B to return · Start to reset · Select to cycle</sub><br>
-  <sub>Shared battle · Each move returns you to this profile.</sub><br>
-  <sub>Battle image via wikiHow</sub>
 </div>
 
 ---
