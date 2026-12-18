@@ -8,7 +8,11 @@ Software Developer · ADS Student at FIAP
 - Exploring **React, Next.js, TypeScript & PostgreSQL**
 - Interested in **Object-Oriented Programming, System Design & Database Architecture**
 
-[Play Swellow vs. Rayquaza](https://redagnolo.github.io/redagnolo/)
+<p align="center">
+  <img src="./assets/battle.gif" width="364" alt="Swellow uses Fly against Rayquaza" />
+  <br>
+  <sub>Battle image via wikiHow</sub>
+</p>
 
 ---
 
