@@ -3,11 +3,39 @@
   <img src="./assets/header.gif" width="100%" alt="Renato Dagnolo | Software Developer | ADS Student at FIAP" />
 </div>
 
+<table width="100%">
+  <tr>
+    <td width="45%" align="center" valign="middle">
+      <img src="https://pokemon.farlow.dev/game" width="100%" alt="Pokémon game" />
+      <table>
+        <tr>
+          <td></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/UP" title="UP">⬆️</a></td>
+          <td></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/B" title="B">🅱️</a></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/A" title="A">🅰️</a></td>
+        </tr>
+        <tr>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/LEFT" title="LEFT">⬅️</a></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/DOWN" title="DOWN">⬇️</a></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/RIGHT" title="RIGHT">➡️</a></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/START" title="START">Start</a></td>
+          <td align="center"><a href="https://pokemon.farlow.dev/input/SELECT" title="SELECT">Select</a></td>
+        </tr>
+      </table>
+      <sub>Controls open Nathan’s profile.<br>By <a href="https://github.com/nathanfarlow">@nathanfarlow</a> &amp; <a href="https://github.com/arxenix">@arxenix</a></sub>
+    </td>
+    <td width="55%" valign="middle">
+
 ### About Me
 
 - Focused on **Full Stack Development** and Software Engineering
 - Exploring **React, Next.js, TypeScript & PostgreSQL**
 - Interested in **Object-Oriented Programming, System Design & Database Architecture**
+
+</td>
+  </tr>
+</table>
 
 ### Tech Stack
 
